@@ -1,0 +1,17 @@
+services:
+  gateway:
+    build: .
+    command: ["python", "-u", "gateway.py"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./routing:/app/routing:ro
+    depends_on:
+      - legacy
+      - inventory
+  legacy:
+    build: .
+    command: ["python", "-u", "legacy.py"]
+  inventory:
+    build: .
+    command: ["python", "-u", "inventory.py"]

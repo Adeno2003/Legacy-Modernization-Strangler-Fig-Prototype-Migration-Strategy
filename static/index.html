@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail API Routing</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Retail API Routing</h1>
+      <p>Send requests through one gateway and see which service responds.</p>
+      <button id="run-all" type="button">Run all requests</button>
+    </header>
+    <div class="routes">
+      <section data-route="/api/users">
+        <h2>Users</h2>
+        <code>GET /api/users</code>
+        <button type="button">Request users</button>
+        <p class="result" role="status">Ready</p>
+        <pre aria-label="Users response"></pre>
+      </section>
+      <section data-route="/api/orders">
+        <h2>Orders</h2>
+        <code>GET /api/orders</code>
+        <button type="button">Request orders</button>
+        <p class="result" role="status">Ready</p>
+        <pre aria-label="Orders response"></pre>
+      </section>
+      <section data-route="/api/inventory">
+        <h2>Inventory</h2>
+        <code>GET /api/inventory</code>
+        <button type="button">Request inventory</button>
+        <p class="result" role="status">Ready</p>
+        <pre aria-label="Inventory response"></pre>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
