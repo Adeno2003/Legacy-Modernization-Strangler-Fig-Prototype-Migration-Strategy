@@ -98,8 +98,8 @@ The QA runner builds and starts Compose, checks routing and rollback, stops the 
 | Transparent routing | Local process test passed. Users and orders returned 200 with the legacy header. Inventory returned 200 and version 2 from the modern backend. |
 | Cutover and rollback | Local process test passed. All 24 inventory requests issued across the toggle returned 200 and the same data. The rollback restored the legacy header. This is a prototype smoke test. |
 | Fault isolation | Local process test passed. Stopping the legacy process yielded a bounded JSON 502 while inventory returned 10 of 10 successful modern responses with identical data. |
-| Desktop 1920×1080 and mobile 390×844 | Browser check provided in CI. Run these sizes again in DevTools for the recording. |
-| Gateway origin and Console | Client requests use origin-relative URLs. JavaScript syntax check passed locally. The CI browser check covers the actual request origins and unhandled runtime errors. |
+| Desktop 1920×1080 and mobile 390×844 | Chromium CI check passed at both sizes, with correct service labels and no horizontal overflow. Run these sizes again in DevTools for the recording. |
+| Gateway origin and Console | Chromium CI check passed. All requests used the same gateway origin, and no unhandled JavaScript exceptions occurred during normal operation or the simulated outage. |
 | Docker Compose | Configuration parsed locally. Runtime verification is part of CI because Docker is unavailable in the local development environment. |
 
 ## AI disclosure and audit

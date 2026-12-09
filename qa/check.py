@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def wait_for(path):
         try:
             if get(path)[0] == 200:
                 return
-        except (URLError, TimeoutError):
+        except OSError:
             pass
         time.sleep(0.2)
     raise RuntimeError(f"Timed out waiting for {path}")
