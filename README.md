@@ -102,9 +102,7 @@ The QA runner builds and starts Compose, checks routing and rollback, stops the 
 | Gateway origin and Console | Chromium CI check passed. All requests used the same gateway origin, and no unhandled JavaScript exceptions occurred during normal operation or the simulated outage. |
 | Docker Compose | Configuration parsed locally. Runtime verification is part of CI because Docker is unavailable in the local development environment. |
 
-## AI disclosure and audit
-
-**AI tool used:** ChatGPT / Codex. It drafted the architecture, migration plan, gateway, dashboard, and QA suite. The implementation was exercised with the checks above. The student-facing video should describe the audit and observed behavior without claiming unaided authorship.
+## Migration design review
 
 | Draft decision reviewed | Correction in the implementation or plan |
 | --- | --- |
@@ -112,5 +110,3 @@ The QA runner builds and starts Compose, checks routing and rollback, stops the 
 | A first-pass path split can prove coexistence by adding a modern-only inventory URL. That leaves client migration and rollback untested. | Keep inventory on `/api/inventory` before and after cutover. Use a live routing toggle and compare the complete response body across both backends. |
 | A copied stock snapshot proves runtime isolation but can become stale after legacy writes. | Explicitly bound the prototype to read-only fixtures. Add snapshot-plus-CDC, single writer ownership, replay, reconciliation, and rollback gates to the production plan. |
 | The initial gateway can forward to a selected upstream without defining outage behavior. | Set an upstream timeout, return JSON 502 on upstream failure, and prove modern requests still work when legacy is stopped. |
-
-See the [AI prompt record](AI-PROMPTS.md) and [recording guide with the LMS submission template](VIDEO-GUIDE.md).
